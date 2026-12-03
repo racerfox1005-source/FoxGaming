@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoxGaming — Juegos indie hechos con pasión</title>
+<meta name="description" content="FoxGaming: descarga mis juegos gratis para Android, Windows y Linux. Football Legends y más.">
+<link rel="icon" href="favicon.png">
+<meta property="og:title" content="FoxGaming">
+<meta property="og:description" content="Juegos indie gratis para Android, Windows y Linux.">
+<meta property="og:image" content="logo.png">
+<style>
+  :root{
+    --negro:#080404; --carbon:#140808; --vino:#7a0c0c; --rojo:#e0321e; --naranja:#ff8a1f; --ambar:#ffb347;
+    --texto:#fbf3ee; --suave:#c9b3a8; --borde:#ff8a1f55;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--texto); line-height:1.55;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(900px 500px at 50% -120px, #b3200f66, transparent 70%),
+      radial-gradient(700px 420px at 100% 40%, #ff8a1f1f, transparent 70%),
+      var(--negro);
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+
+  /* Barra superior */
+  header.top{position:sticky;top:0;z-index:10;background:#080404d9;backdrop-filter:blur(8px);border-bottom:1px solid #ff8a1f33}
+  header.top .wrap{display:flex;align-items:center;gap:14px;height:58px}
+  .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.06em}
+  .marca img{width:34px;height:34px}
+  nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+  nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--suave);font-weight:600}
+  nav a:hover{color:var(--texto);background:#ff8a1f1f}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;border:0;font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none;color:#1a0804;
+       background:linear-gradient(135deg,var(--ambar),var(--naranja) 45%,var(--rojo));box-shadow:0 6px 22px #e0321e55;transition:transform .15s, box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px #ff8a1f77}
+  .btn.borde{background:transparent;color:var(--texto);border:2px solid var(--naranja);box-shadow:none}
+  .btn.borde:hover{background:#ff8a1f22}
+  .btn.peq{padding:8px 14px;font-size:.92rem}
+
+  /* Portada */
+  .hero{text-align:center;padding:54px 0 36px}
+  .hero img.logo{width:min(220px,52vw);height:auto;filter:drop-shadow(0 0 34px #ff5a1fa0)}
+  .hero h1{margin:14px 0 6px;font-size:clamp(2.2rem,8vw,3.8rem);letter-spacing:.08em;font-weight:900;
+           background:linear-gradient(180deg,#fff,var(--ambar) 55%,var(--naranja));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin:0 auto 22px;max-width:520px;color:var(--suave);font-size:1.1rem}
+  .hero .acciones{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  h2.titulo{font-size:1.5rem;margin:46px 0 16px;display:flex;align-items:center;gap:12px}
+  h2.titulo::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--naranja),transparent)}
+
+  /* Juegos */
+  .juegos{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .juego{background:linear-gradient(160deg,#241010,#120707);border:1px solid var(--borde);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;transition:transform .2s, box-shadow .2s}
+  .juego:hover{transform:translateY(-4px);box-shadow:0 14px 40px #e0321e33}
+  .juego .cab{display:flex;gap:14px;align-items:center}
+  .juego .cab img{width:84px;height:84px;border-radius:18px;image-rendering:pixelated;box-shadow:0 0 0 2px #ff8a1f66}
+  .juego h3{margin:0;font-size:1.25rem}
+  .etiquetas{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .etiqueta{font-size:.75rem;padding:2px 9px;border-radius:99px;background:#ff8a1f22;color:var(--ambar);font-weight:700}
+  .juego p{margin:0;color:var(--suave);font-size:.95rem}
+  .descargas{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+  .descargas .btn{flex:1 1 90px;white-space:nowrap}
+  .btn.apagado{background:#2a1512;color:#8c7467;box-shadow:none;cursor:not-allowed;border:1px dashed #ff8a1f44}
+  .btn.apagado:hover{transform:none;box-shadow:none}
+  details{color:var(--suave);font-size:.88rem}
+  details summary{cursor:pointer;color:var(--ambar);font-weight:700}
+  .proximo{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-style:dashed;min-height:230px;color:var(--suave)}
+  .proximo .zorro{font-size:2.4rem}
+
+  /* Apoyo */
+  .apoyo{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .caja{background:linear-gradient(160deg,#241010,#120707);border:1px solid var(--borde);border-radius:18px;padding:20px;text-align:center}
+  .caja h3{margin:0 0 4px}
+  .caja p{margin:4px 0 12px;color:var(--suave);font-size:.93rem}
+  .qr{background:#fff;border-radius:14px;padding:8px;width:min(100%,270px);margin:0 auto}
+  .qr img{display:block;width:100%;height:auto}
+  .caja .btn{width:100%;margin-top:12px}
+  .nota{color:var(--suave);text-align:center;margin:18px 0 0}
+
+  footer{margin-top:56px;padding:26px 0 40px;border-top:1px solid #ff8a1f33;text-align:center;color:var(--suave);font-size:.9rem}
+  footer img{width:44px;height:44px;opacity:.9}
+
+  /* Subpágina de juego */
+  .juego.click{cursor:pointer}
+  .juego .ir{margin-top:auto;color:var(--ambar);font-weight:800}
+  .volver{display:inline-block;margin:22px 0 6px;padding:8px 14px;border-radius:10px;border:1px solid var(--borde);text-decoration:none;color:var(--ambar);font-weight:700}
+  .volver:hover{background:#ff8a1f22}
+  .detalle-cab{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:14px 0 18px}
+  .detalle-cab img{width:110px;height:110px;border-radius:22px;image-rendering:pixelated;box-shadow:0 0 0 2px #ff8a1f66,0 0 30px #e0321e55}
+  .detalle-cab h1{margin:0 0 6px;font-size:clamp(1.7rem,6vw,2.6rem)}
+  .descarga-grande{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:8px 0 6px}
+  .descarga-grande .btn{font-size:1.1rem;padding:14px 26px}
+  .galeria{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .galeria img{width:100%;border-radius:12px;border:1px solid var(--borde);cursor:zoom-in;display:block;background:#120707}
+  .vacio{padding:26px;border:1px dashed var(--borde);border-radius:14px;color:var(--suave);text-align:center}
+  #visor{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:50;padding:16px;cursor:zoom-out}
+  #visor.on{display:flex}
+  #visor img{max-width:100%;max-height:100%;border-radius:10px}
+  [hidden]{display:none!important}
+  @media (max-width:560px){ nav a.nav-txt{display:none} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#"><img src="favicon.png" alt=""><span>FOXGAMING</span></a>
+    <nav>
+      <a class="nav-txt" href="#juegos">Juegos</a>
+      <a class="nav-txt" href="#apoyo">Apoyo</a>
+      <a class="btn peq" id="donar-top" target="_blank" rel="noopener">♥ Donar</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="inicio">
+ <div id="vista-inicio">
+  <section class="hero">
+    <img class="logo" src="logo.png" alt="Logo de FoxGaming">
+    <h1>FOXGAMING</h1>
+    <p>Juegos indie hechos con pasión, gratis para Android, Windows y Linux.</p>
+    <div class="acciones">
+      <a class="btn" href="#juegos">Ver juegos</a>
+      <a class="btn borde" href="#apoyo">Apoyar el proyecto</a>
+    </div>
+  </section>
+
+  <h2 class="titulo" id="juegos">Juegos subidos</h2>
+  <div class="juegos" id="lista-juegos"></div>
+
+  <h2 class="titulo" id="apoyo">Apoya a FoxGaming</h2>
+  <p class="nota" style="margin:-4px 0 16px;text-align:left">Si te gusta lo que hago, puedes colaborar con una pequeña ayuda. Si no, ¡no pasa nada, gracias por jugar!</p>
+  <div class="apoyo">
+    <div class="caja">
+      <h3>🇻🇪 Venezuela — Pago Móvil</h3>
+      <p>Escanea el QR con la app de tu banco.</p>
+      <div class="qr"><img src="pago_movil_qr.jpg" alt="QR de Pago Móvil" loading="lazy"></div>
+      <a class="btn borde" href="pago_movil_qr.jpg" download="pago_movil_foxgaming.jpg">Descargar el QR</a>
+    </div>
+    <div class="caja">
+      <h3>🌎 Otros países — PayPal</h3>
+      <p>Escanea el QR o pulsa el botón.</p>
+      <div class="qr"><img src="paypal_qr.png" alt="QR de PayPal" loading="lazy"></div>
+      <a class="btn" id="donar-paypal" target="_blank" rel="noopener">Donar con PayPal</a>
+    </div>
+  </div>
+  <p class="nota">Cada apoyo me anima a seguir creando juegos &lt;3</p>
+ </div>
+
+ <div id="vista-juego" hidden></div>
+</main>
+<div id="visor"><img alt=""></div>
+
+<footer>
+  <img src="logo.png" alt="">
+  <div>© <span id="anio"></span> FoxGaming · Hecho con Godot</div>
+</footer>
+
+<script>
+  // =====================================================
+  //  EDITA SOLO ESTA PARTE
+  // =====================================================
+  const PAYPAL_URL = "https://www.paypal.com/paypalme/RacerFoxDonacion";
+
+  // Para agregar un juego nuevo, copia un bloque y cámbialo.
+  //  id        : nombre corto sin espacios (sale en la dirección)
+  //  descarga  : link de MediaFire (carpeta o archivo)
+  //  capturas  : lista de imágenes que subas al repositorio, ej: ["captura1.png","captura2.png"]
+  const JUEGOS = [
+    {
+      id: "football-legends",
+      nombre: "Football Legends",
+      icono: "football_legends.png",
+      etiquetas: ["Fútbol", "Pixel art", "Gratis"],
+      resumen: "Fútbol 2D pixel art contra la IA.",
+      descripcion: "Fútbol 2D pixel art con pases, tiros con barra de potencia, entradas, faltas con barrera, córners y 15 equipos. Juega partidas rápidas contra la IA.",
+      plataformas: "Android (.apk) · Windows · Linux",
+      descarga: "https://www.mediafire.com/folder/d9huw990o3jmi/football_legends",
+      capturas: ["football_legends_1.jpg","football_legends_2.jpg","football_legends_3.jpg","football_legends_4.jpg","football_legends_5.jpg"]
+    }
+  ];
+  // =====================================================
+
+  const $ = id => document.getElementById(id);
+  $('donar-top').href = PAYPAL_URL;
+  $('donar-paypal').href = PAYPAL_URL;
+  $('anio').textContent = new Date().getFullYear();
+
+  const vistaInicio = $('vista-inicio'), vistaJuego = $('vista-juego');
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  // ---- Lista de juegos en la portada
+  const lista = $('lista-juegos');
+  for (const j of JUEGOS) {
+    const a = document.createElement('a');
+    a.className = 'juego click';
+    a.href = '#/juego/' + j.id;
+    a.style.textDecoration = 'none';
+    a.innerHTML = `
+      <div class="cab">
+        <img src="${esc(j.icono)}" alt="">
+        <div><h3>${esc(j.nombre)}</h3><div class="etiquetas">${j.etiquetas.map(e => `<span class="etiqueta">${esc(e)}</span>`).join('')}</div></div>
+      </div>
+      <p>${esc(j.resumen)}</p>
+      <span class="ir">Ver capturas y descargar →</span>`;
+    lista.append(a);
+  }
+  const prox = document.createElement('article');
+  prox.className = 'juego proximo';
+  prox.innerHTML = '<div class="zorro">🦊</div><strong>Más juegos muy pronto</strong><span>Sigue atento a FoxGaming</span>';
+  lista.append(prox);
+
+  // ---- Subpágina de un juego
+  function mostrarJuego(j) {
+    const caps = j.capturas.length
+      ? `<div class="galeria">${j.capturas.map(c => `<img src="${esc(c)}" alt="Captura de ${esc(j.nombre)}" loading="lazy">`).join('')}</div>`
+      : `<div class="vacio">📸 Las capturas de pantalla llegarán pronto.</div>`;
+    vistaJuego.innerHTML = `
+      <a class="volver" href="#juegos">← Volver a los juegos</a>
+      <div class="detalle-cab">
+        <img src="${esc(j.icono)}" alt="">
+        <div><h1>${esc(j.nombre)}</h1><div class="etiquetas">${j.etiquetas.map(e => `<span class="etiqueta">${esc(e)}</span>`).join('')}</div></div>
+      </div>
+      <p style="color:var(--suave);max-width:720px">${esc(j.descripcion)}</p>
+      <h2 class="titulo">Descarga</h2>
+      <div class="descarga-grande">
+        <a class="btn" href="${esc(j.descarga)}" target="_blank" rel="noopener">⬇ Descargar en MediaFire</a>
+        <span style="color:var(--suave)">${esc(j.plataformas)}</span>
+      </div>
+      <details style="margin-top:8px"><summary>¿Cómo instalo en Android?</summary>
+        Descarga el .apk, ábrelo y, si te lo pide, permite «instalar apps de orígenes desconocidos» para tu navegador o gestor de archivos.
+      </details>
+      <h2 class="titulo">Capturas</h2>
+      ${caps}
+      <p class="nota" style="margin-top:34px">¿Te gustó? <a href="#apoyo" style="color:var(--ambar);font-weight:700">Apoya a FoxGaming ♥</a></p>`;
+  }
+
+  // ---- Rutas por el # de la dirección (sin abrir otra pestaña)
+  function ruta() {
+    const h = location.hash;
+    const m = h.match(/^#\/juego\/(.+)$/);
+    const j = m && JUEGOS.find(x => x.id === decodeURIComponent(m[1]));
+    if (j) {
+      mostrarJuego(j);
+      vistaInicio.hidden = true; vistaJuego.hidden = false;
+      document.title = j.nombre + ' — FoxGaming';
+      window.scrollTo(0, 0);
+    } else {
+      vistaJuego.hidden = true; vistaInicio.hidden = false;
+      document.title = 'FoxGaming — Juegos indie hechos con pasión';
+      const objetivo = h.length > 1 && !h.startsWith('#/') ? document.getElementById(h.slice(1)) : null;
+      if (objetivo) objetivo.scrollIntoView(); else if (!h.startsWith('#/')) window.scrollTo(0, 0);
+    }
+  }
+  addEventListener('hashchange', ruta);
+  ruta();
+
+  // ---- Visor de capturas (clic para agrandar)
+  const visor = $('visor');
+  document.addEventListener('click', e => {
+    if (e.target.closest('.galeria img')) { visor.querySelector('img').src = e.target.src; visor.classList.add('on'); }
+    else if (visor.classList.contains('on')) visor.classList.remove('on');
+  });
+</script>
+</body>
+</html>
